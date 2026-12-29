@@ -147,6 +147,9 @@ node scripts/toc.mjs regex "(a+b)*abb" --accepts aabb --rejects abab   # minimal
 node scripts/toc.mjs equiv "(a+b)*" "(a*b*)*"                          # same language? shortest counterexample
 node scripts/toc.mjs machine examples/machine.json --accepts aab       # NFA / ε-NFA -> minimal DFA
 node scripts/toc.mjs grammar --text "S -> a S b | ε" --accepts aabb --cnf
+node scripts/toc.mjs pda examples/pda_an_bn.json --accepts aabb --rejects aab         # PDA membership, words shortest first
+node scripts/toc.mjs tm examples/tm_incrementer.json --run 1011                      # final tape and step count
+node scripts/toc.mjs mealy examples/mealy_detect_10.json --same-as examples/moore_detect_10.json
 ```
 
 Node 20 or newer, nothing to install. Output is JSON; exit code 2 means a check failed or two regexes differ. `agent-skill/scripts/core/` is a copy of `src/core/` and `tests/agent-skill.test.mjs` fails if the copies drift.
@@ -308,7 +311,7 @@ npm run build-docs       # rebuild the PDFs (needs pandoc + Playwright)
 | `audit-tm` | every TM answer on every input up to length 6, tape included |
 | `audit-mm` | every Mealy/Moore answer; both conversions on random machines; exact equivalence vs brute force |
 | `builder` | 50+ phrasings → right machine type and language, run on the **studios' own simulators**; TM tapes; impossible requests refused |
-| `agent-skill` | the skill CLI end to end (exit codes, counterexamples, ambiguity) and that its bundled engine equals `src/core` |
+| `agent-skill` | the skill CLI end to end (regex, grammar, PDA, TM, Mealy/Moore; exit codes, counterexamples, ambiguity, timeouts) and that its bundled engine equals `src/core` |
 | `cfg` | grammar membership vs predicates, CNF + CYK language preservation, ambiguity, LL(1), CFG → PDA, pumping checker |
 
 CI ([`tests.yml`](.github/workflows/tests.yml)) runs the suite on every push and fails if the committed model is stale. [`release.yml`](.github/workflows/release.yml) runs it again before building the apps.

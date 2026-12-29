@@ -13,3 +13,7 @@
 | Chomsky normal form | START, DEL, UNIT, useless-symbol removal, TERM, BIN, in that order |
 
 The same code is exercised in the repository by `tests/fa.test.mjs`, `tests/cfg.test.mjs` and the audit suites, which compare it with brute force on thousands of words.
+| PDA acceptance | breadth-first search over (state, input position, stack) with a stack-height bound and a configuration cap; honours final-state, empty-stack and both |
+| TM run | deterministic single tape, grows both ways with blanks, step limit reported as a timeout |
+| Moore / Mealy | Moore prints the initial state's output first; minimisation by partition refinement on outputs; Mealy to Moore makes one state per (state, last output) |
+| Transducer comparison | outputs on every input up to a length bound |

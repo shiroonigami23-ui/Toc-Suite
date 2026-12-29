@@ -26,3 +26,6 @@ jobs:
           mkdir /tmp/skill && unzip -q /tmp/toc-skill.zip -d /tmp/skill
           node /tmp/skill/scripts/toc.mjs equiv "(a+b)*" "(a*b*)*"
           node /tmp/skill/scripts/toc.mjs regex "(a+b)*abb" --accepts aabb --rejects abab
+          node /tmp/skill/scripts/toc.mjs pda /tmp/skill/examples/pda_an_bn.json --accepts aabb --rejects aab
+          node /tmp/skill/scripts/toc.mjs tm /tmp/skill/examples/tm_incrementer.json --run 1011
+          node /tmp/skill/scripts/toc.mjs mealy /tmp/skill/examples/mealy_detect_10.json --same-as /tmp/skill/examples/moore_detect_10.json

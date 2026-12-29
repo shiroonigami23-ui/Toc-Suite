@@ -1,0 +1,15 @@
+{
+  "type": "MEALY",
+  "title": "Mealy: output 1 when the input so far ends in 10",
+  "alphabet": ["0", "1"],
+  "states": [
+    { "id": "A", "initial": true },
+    { "id": "B", "initial": false }
+  ],
+  "transitions": [
+    { "from": "A", "to": "A", "symbol": "0", "output": "0" },
+    { "from": "A", "to": "B", "symbol": "1", "output": "0" },
+    { "from": "B", "to": "A", "symbol": "0", "output": "1" },
+    { "from": "B", "to": "B", "symbol": "1", "output": "0" }
+  ]
+}
