@@ -1,3 +1,9 @@
+## [Unreleased] - 2026-12-29
+### Added
+- **Agent skill** in `agent-skill/`: `SKILL.md` plus a headless Node CLI (`scripts/toc.mjs`) with `regex`, `equiv`, `machine` and `grammar` commands over the same engine as the studios. JSON output, exit code 2 when a check fails, bundled engine copy in `scripts/core/`, example machine and grammar, algorithm notes.
+- `tests/agent-skill.test.mjs` (9 tests), including a guard that the bundled engine copy equals `src/core`.
+- CI step that runs the CLI from a clean unzip of the skill package.
+
 ## [2.0.0] - 2026-11-15 - Automata Builder, Grammar Studio, apps and study papers
 ### Added
 - **Automata Builder** in every studio (press `B`): describe a DFA, NFA, ε-NFA, Moore or Mealy machine, PDA or Turing machine in words or notation; it chooses the machine type (explicit request, otherwise the current studio and mode), switches studio when needed, and draws the machine only after verifying it.

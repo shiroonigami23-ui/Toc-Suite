@@ -47,6 +47,7 @@ Draw, simulate and convert DFAs, NFAs, ε-NFAs, Mealy and Moore machines, PDAs a
 - [The Automata Assistant](#the-automata-assistant)
 - [Grammar Studio](#grammar-studio)
 - [Download the apps](#download-the-apps)
+- [As an agent skill](#as-an-agent-skill)
 - [Studios](#studios)
 - [Practice that is actually checked](#practice-that-is-actually-checked)
 - [Every device, every keyboard](#every-device-every-keyboard)
@@ -135,6 +136,20 @@ Load an NFA, choose **NFA → DFA**, and watch the subset construction build the
 | `+ ab` / `- ba` (Examples tab) | smallest consistent DFA (RPNI) |
 
 Accuracy is measured by brute force: every test description's DFA is compared with a hand-written predicate on all short strings (63/63 tuned, 25/25 unseen, and 110 of the 120 practice questions read correctly with zero disagreements).
+
+## As an agent skill
+
+The engine also ships as a standalone skill for AI coding agents, in [`agent-skill/`](agent-skill/). Drop the folder (or its zip) into any agent that reads `SKILL.md` and it can answer automata and grammar questions with computed results instead of guesses. It is being listed on Agensi.
+
+```bash
+cd agent-skill
+node scripts/toc.mjs regex "(a+b)*abb" --accepts aabb --rejects abab   # minimal DFA, table, samples
+node scripts/toc.mjs equiv "(a+b)*" "(a*b*)*"                          # same language? shortest counterexample
+node scripts/toc.mjs machine examples/machine.json --accepts aab       # NFA / ε-NFA -> minimal DFA
+node scripts/toc.mjs grammar --text "S -> a S b | ε" --accepts aabb --cnf
+```
+
+Node 20 or newer, nothing to install. Output is JSON; exit code 2 means a check failed or two regexes differ. `agent-skill/scripts/core/` is a copy of `src/core/` and `tests/agent-skill.test.mjs` fails if the copies drift.
 
 ## Studios
 
@@ -293,6 +308,7 @@ npm run build-docs       # rebuild the PDFs (needs pandoc + Playwright)
 | `audit-tm` | every TM answer on every input up to length 6, tape included |
 | `audit-mm` | every Mealy/Moore answer; both conversions on random machines; exact equivalence vs brute force |
 | `builder` | 50+ phrasings → right machine type and language, run on the **studios' own simulators**; TM tapes; impossible requests refused |
+| `agent-skill` | the skill CLI end to end (exit codes, counterexamples, ambiguity) and that its bundled engine equals `src/core` |
 | `cfg` | grammar membership vs predicates, CNF + CYK language preservation, ambiguity, LL(1), CFG → PDA, pumping checker |
 
 CI ([`tests.yml`](.github/workflows/tests.yml)) runs the suite on every push and fails if the committed model is stale. [`release.yml`](.github/workflows/release.yml) runs it again before building the apps.

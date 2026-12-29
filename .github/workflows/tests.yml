@@ -20,3 +20,9 @@ jobs:
           cp src/core/nl-model.json /tmp/committed-model.json
           node tools/train-nl-model.mjs
           cmp src/core/nl-model.json /tmp/committed-model.json || { echo "src/core/nl-model.json is stale: run npm run train-model and commit it"; exit 1; }
+      - name: Agent skill runs from a clean unzip
+        run: |
+          (cd agent-skill && zip -qr /tmp/toc-skill.zip .)
+          mkdir /tmp/skill && unzip -q /tmp/toc-skill.zip -d /tmp/skill
+          node /tmp/skill/scripts/toc.mjs equiv "(a+b)*" "(a*b*)*"
+          node /tmp/skill/scripts/toc.mjs regex "(a+b)*abb" --accepts aabb --rejects abab

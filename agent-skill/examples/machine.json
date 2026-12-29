@@ -1,0 +1,15 @@
+{
+  "type": "NFA",
+  "title": "Strings over {a,b} ending in ab",
+  "alphabet": ["a", "b"],
+  "states": [
+    { "id": "q0", "initial": true, "accepting": false },
+    { "id": "q1", "initial": false, "accepting": false },
+    { "id": "q2", "initial": false, "accepting": true }
+  ],
+  "transitions": [
+    { "from": "q0", "to": "q0", "symbol": "a,b" },
+    { "from": "q0", "to": "q1", "symbol": "a" },
+    { "from": "q1", "to": "q2", "symbol": "b" }
+  ]
+}
